@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at top left, rgba(14, 165, 233, 0.2), transparent 32rem),
+    linear-gradient(135deg, #f8fafc 0%, #eef2ff 44%, #f8fafc 100%);
+}
+
+.dark body {
+  background:
+    radial-gradient(circle at top right, rgba(20, 184, 166, 0.16), transparent 30rem),
+    linear-gradient(135deg, #0f172a 0%, #111827 52%, #18181b 100%);
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/50 bg-white/70 shadow-soft backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/55;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-slate-950 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white/80 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-white dark:border-white/10 dark:bg-white/10 dark:text-slate-100 dark:hover:bg-white/15;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-slate-200 bg-white/80 px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-sky-500 focus:ring-4 focus:ring-sky-500/10 dark:border-white/10 dark:bg-slate-950/50 dark:text-white;
+  }
+
+  .label {
+    @apply text-xs font-semibold uppercase tracking-normal text-slate-500 dark:text-slate-400;
+  }
+}
